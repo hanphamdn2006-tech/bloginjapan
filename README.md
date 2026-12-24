@@ -7,3 +7,5 @@ Tạo cơ sở dữ liệu: chạy `supabase/schema.sql` trong SQL Editor của 
 Công cụ AI: phần khung mã được tạo với sự hỗ trợ của Claude (Anthropic).
 
 Nâng cấp: chạy thêm `supabase/nang_cap.sql` (một lần) trong SQL Editor.
+
+Website deployment setup.
