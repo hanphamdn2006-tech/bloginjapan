@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../../lib/supabase';
 import ImportWord from '../../../lib/ImportWord';
+import Taxonomy from '../../../lib/Taxonomy';
 import { Guard } from '../../../lib/ui';
 
 function Folders() {
@@ -27,7 +28,9 @@ function Folders() {
     lam(id ? q.in('folder_id', gom(id)) : q);
   };
   return (<>
-    <h1>📁 Thư mục</h1>
+    <h1>🏷️ Categories & Tags</h1>
+    <Taxonomy />
+    <h2>📁 Thư mục</h2>
     <form onSubmit={e => { e.preventDefault(); lam(supabase.from('folders').insert({ name: ten.trim(), parent_id: cha ? +cha : null })); setTen(''); }}>
       <input placeholder="Tên thư mục (vd: Tuần 3 tháng 9)" value={ten} onChange={e => setTen(e.target.value)} required />
       <select aria-label="Nằm trong" value={cha} onChange={e => setCha(e.target.value)}>

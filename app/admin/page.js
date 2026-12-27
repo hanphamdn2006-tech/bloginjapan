@@ -2,15 +2,17 @@
 import { useEffect, useState } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { useTopics } from '../../lib/data';
 import ImportWord from '../../lib/ImportWord';
 import { supabase, LOAI } from '../../lib/supabase';
 
-const TRONG = { title: '', category: 'nhatky', post_date: '', content: '', published: false, folder_id: null };
+const TRONG = { title: '', category: 'nhatky', post_date: '', content: '', published: false, folder_id: null, tag: 'other', tags: [] };
 
 export default function Admin() {
   const [user, setUser] = useState(null);
   const [posts, setPosts] = useState([]);
   const [f, setF] = useState(TRONG);
+  const TAGS = useTopics();
   const [folders, setFolders] = useState([]);
   const [msg, setMsg] = useState('');
   const set = (k, v) => setF(old => ({ ...old, [k]: v }));
@@ -33,6 +35,7 @@ export default function Admin() {
   async function luu(e) {
     e.preventDefault();
     const { id, ...row } = f;
+    row.tags = [...new Set((row.tags || []).map(x => x.trim()).filter(Boolean))];
     const q = id ? supabase.from('posts').update(row).eq('id', id) : supabase.from('posts').insert(row);
     const { error } = await q;
     setMsg(error ? error.message : 'Đã lưu');
@@ -70,6 +73,10 @@ export default function Admin() {
       <select value={f.category} onChange={e => set('category', e.target.value)}>
         {Object.entries(LOAI).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
       </select>
+      <select aria-label="Chủ đề" value={f.tag || 'other'} onChange={e => set('tag', e.target.value)}>
+        {Object.entries(TAGS).map(([k, [, ten]]) => <option key={k} value={k}>Chủ đề: {ten[0]}</option>)}
+      </select>
+      <input aria-label="Tags" placeholder="Tags, cách nhau bằng dấu phẩy (vd: Kyoto, lễ hội)" value={(f.tags || []).join(',')} onChange={e => set('tags', e.target.value.split(','))} />
       <select aria-label="Thư mục" value={f.folder_id || ''} onChange={e => set('folder_id', e.target.value ? +e.target.value : null)}>
         <option value="">(Không thư mục)</option>
         {folders.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}

@@ -17,6 +17,7 @@ export default function Post() {
     <small>{ngay(p.post_date)} · {LOAI[p.category]}</small>
     <h1>{p.title}</h1>
     <Markdown remarkPlugins={[remarkGfm]}>{p.content}</Markdown>
+    <p>{(p.tags || []).map(x => <span className="pill" key={x}>#{x} </span>)}</p>
     <hr />
     <button onClick={() => navigator.clipboard.writeText(location.href)}>🔗 Sao chép liên kết</button>{' '}
     <a target="_blank" rel="noreferrer" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(typeof location === 'undefined' ? '' : location.href)}`}>Facebook</a>
